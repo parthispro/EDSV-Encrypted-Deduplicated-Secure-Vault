@@ -1,10 +1,11 @@
 from pathlib import Path
 import os
 
-print("----------------Welcome To EDSV----------------\n")
-print("-------------------plz follow the given procedure-------------------\n")
+print("----------------------------Welcome To EDSV-------------------------------\n")
+print("----------------------plz follow the given procedure----------------------\n")
 
 print("plz chose a option for Type : ")
+
 while True:
     choice = input("0 for Folder , 1 for Specific file : ")
     
@@ -35,11 +36,21 @@ if choice == "0":
                 continue
             print(name)
 
+
 elif choice == "1":
-   for files in os.walk(location):
-     files[:] = [x in folder if not x.startswith(".")]
-     for name in files:
-          if name.startswith("."):
-              print("skipping", name)
-              continue
-         print(name)
+  if location.name.startswith("."):
+    print("skipping", location)
+    
+    
+  elif location.is_symlink():
+   print("invalid Format/Name : ", location.name)
+   
+   
+  else :
+    try :
+     size = location.stat().st_size 
+     print(location.name , "----------------" , size )
+
+    except OSError:
+        print("Error: Could not read file.")
+
